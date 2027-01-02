@@ -1,6 +1,8 @@
 name: RedReceipt shadow
 
 on:
+  push:
+    branches: [rr21770-actions-20270102-assertion, rr21770-actions-20270102-build]
   pull_request:
     types: [opened, reopened, synchronize]
     branches: [rr21770-actions-20270102-base]
@@ -18,14 +20,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - id: receipt
         continue-on-error: true
         uses: ./.github/actions/redreceipt
         with:
-          base: ${{ github.event.pull_request.base.sha }}
+          base: ${{ github.event.pull_request.base.sha || 'refs/remotes/origin/rr21770-actions-20270102-base' }}
           stack: go
           image: golang:1.27.0
           setup-command: >-
