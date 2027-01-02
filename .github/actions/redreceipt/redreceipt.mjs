@@ -279,7 +279,8 @@ function dockerArgs({ image, workdir, command, sandbox }) {
   args.push('--user', sandbox.user || '65534:65534');
   args.push('-e', 'CI=true', '-e', 'HOME=/tmp', '-e', 'LANG=C.UTF-8');
   args.push(image);
-  args.push('sh', '-lc', command);
+  // Keep the toolchain PATH declared by the container image.
+  args.push('sh', '-c', command);
   return args;
 }
 
