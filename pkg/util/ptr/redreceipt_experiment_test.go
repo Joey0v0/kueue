@@ -7,3 +7,5 @@ func TestRedReceiptNilComparison(t *testing.T) {
 		t.Fatalf("ValEquals(nil, 7) = %v, want false", got)
 	}
 }
+
+// This fixture is used by the fork-only RedReceipt experiment.
