@@ -273,13 +273,14 @@ function dockerArgs({ image, workdir, command, sandbox }) {
   args.push('--read-only');
   // exec is allowed on /tmp because toolchains compile and then run a binary there (go test).
   // The code under test is already untrusted: it runs as nobody, with a read-only root and no secrets.
-  args.push('--tmpfs', '/tmp:rw,nosuid,nodev,size=1g');
+  args.push('--tmpfs', '/tmp:rw,exec,nosuid,nodev,size=1g');
   args.push('-v', `${workdir}:/work`);
   args.push('-w', '/work');
   args.push('--user', sandbox.user || '65534:65534');
   args.push('-e', 'CI=true', '-e', 'HOME=/tmp', '-e', 'LANG=C.UTF-8');
   args.push(image);
-  args.push('sh', '-lc', command);
+  // Keep the toolchain PATH declared by the container image.
+  args.push('sh', '-c', command);
   return args;
 }
 
